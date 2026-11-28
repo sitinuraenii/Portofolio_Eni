@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --color-burgundy: #6d1a2f;
+  --color-burgundy-deep: #46101e;
+  --color-blush: #fbf3f4;
+  --color-line: #eadde0;
+  --color-ink: #2b1b20;
+  --color-muted: #6f5a60;
+  --color-rose: #d9a9b3;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --animate-rise: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  --animate-float: float 5s ease-in-out infinite;
+  --animate-orbit: orbit 40s linear infinite;
+  --animate-orbit-rev: orbit 70s linear infinite reverse;
+  --animate-caret: caret 0.9s steps(1) infinite;
+  --animate-drift: drift 24s linear infinite;
+  --animate-slide: slide 32s linear infinite;
+  --animate-pop: pop 0.25s ease-out;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes float {
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes orbit {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes caret {
+    50% { border-color: transparent; }
+  }
+  @keyframes drift {
+    to { background-position: 280px 280px; }
+  }
+  @keyframes slide {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(10px); }
+  }
+}
