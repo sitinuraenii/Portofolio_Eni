@@ -90,7 +90,7 @@ const groups = [
     type: "gallery",
     projects: [
       {
-        name: "Inforgrafis",
+        name: "Infografis",
         skills: ["Adobe Photoshop"],
         image: "/Infografis.png",
       },

@@ -154,7 +154,7 @@ const Contact = () => {
       />
 
       <div className="relative mx-auto max-w-300 px-7">
-        <div className="grid items-center gap-16 lg:grid-cols-[1fr_1fr]">
+        <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
           <div>
             <div style={reveal(0).style} className={`${reveal(0).className} mb-6 flex items-center gap-4`}>
               <span className="h-0.5 w-10 bg-burgundy" />
@@ -170,7 +170,7 @@ const Contact = () => {
               Terima kasih
             </h3>
 
-            <ul className="mt-9 grid gap-3.5">
+            <ul className="mt-9 grid grid-cols-1 gap-3.5">
               {contacts.map((c, i) => {
                 const Icon = c.icon;
                 const done = copied === c.id;
@@ -208,7 +208,7 @@ const Contact = () => {
                   <li
                     key={c.id}
                     style={{ transitionDelay: seen ? `${300 + i * 110}ms` : "0ms" }}
-                    className={`flex items-stretch transition-all duration-700 ease-out motion-reduce:transition-none ${
+                    className={`min-w-0 flex items-stretch transition-all duration-700 ease-out motion-reduce:transition-none ${
                       seen ? "translate-x-0 opacity-100" : "-translate-x-10 opacity-0"
                     }`}
                   >
