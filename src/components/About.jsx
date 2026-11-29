@@ -60,11 +60,11 @@ const About = () => {
         </div>
 
         <div className="grid items-start gap-14 lg:grid-cols-[.7fr_1.2fr]">
-          <div {...reveal(1)} className={`${reveal(1).className} mx-auto w-full max-w-70 text-center lg:mx-11 lg:mt-11`}>
+          <div {...reveal(1)} className={`${reveal(1).className} mx-auto w-full max-w-65 text-center lg:mx-11 lg:mt-11`}>
             <div className="relative">
    
               <div className="absolute inset-0 translate-x-2 translate-y-2 rounded-3xl border-[1.5px] border-burgundy" />
-              <div className="relative aspect-4/5 overflow-hidden rounded-3xl bg-linear-to-b from-[#f8e4e8] to-[#eab9c4] shadow-[0_30px_60px_-30px_rgba(109,26,47,.5)]">
+              <div className="relative aspect-2/3 overflow-hidden rounded-3xl bg-linear-to-b from-[#f8e4e8] to-[#eab9c4] shadow-[0_30px_60px_-30px_rgba(109,26,47,.5)]">
                 {photoError ? (
                   <svg viewBox="0 0 300 375" aria-hidden="true" className="size-full">
                     <circle cx="150" cy="150" r="48" fill="#F2C9B4" />
