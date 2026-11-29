@@ -483,25 +483,26 @@ function Panel({ group, index, total, active, onActive, onNext }) {
       />
 
       <div className="relative mx-auto w-full max-w-300 px-7">
-        <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <div style={reveal(0).style} className={`${reveal(0).className} mb-5 flex items-center gap-4`}>
-              <span className="h-0.5 w-10 bg-burgundy" />
-              <h2 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-burgundy">
-                Proyek
-              </h2>
-            </div>
-            <h5
-              style={reveal(1).style}
-              className={`${reveal(1).className} font-display text-3xl font-semibold leading-[1.05] tracking-tight text-burgundy sm:text-4xl`}
-            >
-              {group.title}
-            </h5>
-            <p style={reveal(2).style} className={`${reveal(2).className} mt-4 max-w-[48ch] text-muted`}>
-              {group.blurb}
-            </p>
+        <div className="mb-12">
+          <div style={reveal(0).style} className={`${reveal(0).className} mb-5 flex items-center gap-4`}>
+            <span className="h-0.5 w-10 bg-burgundy" />
+            <h2 className="font-display text-lg font-semibold uppercase tracking-[0.2em] text-burgundy">
+              Proyek
+            </h2>
           </div>
 
+          <h5
+            style={reveal(1).style}
+            className={`${reveal(1).className} text-center font-display text-xl font-semibold leading-[1.05] tracking-tight text-burgundy sm:text-2xl`}
+          >
+            {group.title}
+          </h5>
+
+          {group.blurb && (
+            <p style={reveal(2).style} className={`${reveal(2).className} mx-auto mt-4 max-w-[48ch] text-center text-muted`}>
+              {group.blurb}
+            </p>
+          )}
         </div>
 
         {group.type === "gallery" ? (

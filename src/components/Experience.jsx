@@ -305,7 +305,7 @@ function ExperienceItem({ item, i }) {
 
 const Experience = () => {
   const [ref, seen] = useInView();
-  const [view, setView] = useState(null); // null = pilihan kategori
+  const [view, setView] = useState(null);
   const panelRef = useRef(null);
   const firstRender = useRef(true);
 
@@ -343,7 +343,7 @@ const Experience = () => {
         <div className="mb-14">
           <div style={reveal(0).style} className={`${reveal(0).className} mb-6 flex items-center gap-4`}>
             <span className="h-0.5 w-10 bg-burgundy" />
-            <h2 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-burgundy">
+            <h2 className="font-display text-lg font-semibold uppercase tracking-[0.2em] text-burgundy">
               Pengalaman
             </h2>
           </div>
@@ -372,7 +372,7 @@ const Experience = () => {
                     </span>
                   </div>
                   <div>
-                    <h4 className="font-display text-4xl font-semibold text-burgundy transition-colors duration-300 group-hover:text-white">
+                    <h4 className="font-display text-3xl font-semibold text-burgundy transition-colors duration-300 group-hover:text-white">
                       {c.label}
                     </h4>
                     <p className="mt-3 max-w-[34ch] text-muted transition-colors duration-300 group-hover:text-white/80">

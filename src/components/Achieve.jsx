@@ -141,18 +141,18 @@ const Achievements = () => {
         <div className="mb-14">
           <div style={reveal(0).style} className={`${reveal(0).className} mb-6 flex items-center gap-4`}>
             <span className="h-0.5 w-10 bg-burgundy" />
-            <h2 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-burgundy">
-              Achievements
+            <h2 className="font-display text-lg font-semibold uppercase tracking-[0.2em] text-burgundy">
+              Sertifikat &amp; Pelatihan
             </h2>
           </div>
-          <h3
+          {/* <h3
             style={reveal(1).style}
             className={`${reveal(1).className} max-w-[18ch] font-display text-3xl font-semibold leading-[1.05] tracking-tight text-burgundy sm:text-4xl`}
           >
             Sertifikat &amp; Pelatihan
-          </h3>
+          </h3> */}
           <p style={reveal(2).style} className={`${reveal(2).className} mt-4 max-w-[52ch] text-muted`}>
-            Bukti proses belajar yang terus berjalan. Klik sertifikat untuk melihat lebih jelas.
+           Klik sertifikat untuk melihat lebih jelas!!!
           </p>
         </div>
 

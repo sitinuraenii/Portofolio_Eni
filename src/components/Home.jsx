@@ -174,7 +174,7 @@ const Home = () => {
                 <img
                   src="/home2.jpg"
                   alt="Foto profil Siti Nuraeni"
-                  className="size-full rounded-[20px] object-cover object-top"
+                  className="size-full rounded-[20px] object-cover object-[35%_top] md:object-top"
                 />
               </div>
             </div>

@@ -54,7 +54,7 @@ const About = () => {
         {/* judul section */}
         <div {...reveal(0)} className={`${reveal(0).className} mb-9 flex items-center gap-4`}>
           <span className="h-0.5 w-10 bg-burgundy" />
-          <h2 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-burgundy">
+          <h2 className="font-display text-lg font-semibold uppercase tracking-[0.2em] text-burgundy">
             Tentang Saya
           </h2>
         </div>
@@ -76,7 +76,7 @@ const About = () => {
                   <img
                     src="/profil.jpg"
                     alt="Siti Nuraeni"
-                    className="size-full object-cover object-top"
+                    className="size-full object-cover object-[35%_top] md:object-top"
                     onError={() => setPhotoError(true)}
                   />
                 )}

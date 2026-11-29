@@ -32,7 +32,6 @@ const contacts = [
     id: "whatsapp",
     label: "WhatsApp",
     value: "+62 822-9523-3362",
-    href: "https://wa.me/6282295233362?text=Halo%20Siti%2C%20saya%20melihat%20portofolio%20Anda.",
     icon: WhatsappMark,
     external: true,
     copy: "+6282295233362",
@@ -41,7 +40,6 @@ const contacts = [
     id: "email",
     label: "Email",
     value: "sitinuraeni8754@gmail.com",
-    href: "mailto:sitinuraeni8754@gmail.com",
     icon: Mail,
     copy: "sitinuraeni8754@gmail.com",
   },
@@ -56,12 +54,12 @@ const contacts = [
 ];
 
 const photos = [
-  { src: "/kegiatan1.jpeg", alt: "Suasana kelas saat mengajar" },
-  { src: "/kegiatan2.jpeg", alt: "Mendampingi siswa di laboratorium komputer" },
-  { src: "/kegiatan3.jpeg", alt: "Foto bersama siswa" },
-  { src: "/kegiatan4.jpeg", alt: "Membimbing siswa mengerjakan proyek" },
-  { src: "/kegiatan6.jpeg", alt: "Praktik di laboratorium komputer" },
-  { src: "/kegiatan7.jpeg", alt: "Berdiskusi bersama siswa" },
+  { src: "/kegiatan1.jpeg", alt: "" },
+  { src: "/kegiatan2.jpeg", alt: "" },
+  { src: "/kegiatan3.jpeg", alt: "" },
+  { src: "/kegiatan4.jpeg", alt: "" },
+  { src: "/kegiatan6.jpeg", alt: "" },
+  { src: "/kegiatan7.jpeg", alt: "" },
 ];
 
 const tilts = [
@@ -146,7 +144,6 @@ const Contact = () => {
 
   return (
     <section id="contact" ref={ref} className="relative overflow-hidden bg-white pb-10 pt-28">
-      {/* hiasan latar */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-40 top-10 size-150 animate-float rounded-full bg-blush blur-2xl motion-reduce:animate-none"
@@ -161,68 +158,78 @@ const Contact = () => {
           <div>
             <div style={reveal(0).style} className={`${reveal(0).className} mb-6 flex items-center gap-4`}>
               <span className="h-0.5 w-10 bg-burgundy" />
-              <h2 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-burgundy">
+              <h2 className="font-display text-lg font-semibold uppercase tracking-[0.2em] text-burgundy">
                 Contact
               </h2>
             </div>
 
             <h3
               style={reveal(1).style}
-              className={`${reveal(1).className} font-display text-2xl font-semibold uppercase leading-[1.02] tracking-tight text-burgundy sm:text-5xl`}
+              className={`${reveal(1).className} font-display text-xl font-semibold uppercase leading-[1.02] tracking-tight text-burgundy sm:text-2xl`}
             >
               Terima kasih
             </h3>
-            <p style={reveal(2).style} className={`${reveal(2).className} mt-4 max-w-[44ch] text-muted`}>
-              Terima kasih sudah melihat portofolio saya. Klik salah satu kontak di bawah untuk langsung terhubung!
-            </p>
 
             <ul className="mt-9 grid gap-3.5">
               {contacts.map((c, i) => {
                 const Icon = c.icon;
                 const done = copied === c.id;
+
+                const rowClass =
+                  "group flex min-w-0 flex-1 items-center gap-4 rounded-2xl border border-line bg-white p-3.5 pr-4 text-left transition duration-300 hover:-translate-y-0.5 hover:border-burgundy hover:bg-burgundy hover:shadow-[0_20px_32px_-22px_rgba(109,26,47,.7)]";
+
+                const inner = (
+                  <>
+                    <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-burgundy text-white transition duration-300 group-hover:bg-white group-hover:text-burgundy">
+                      <Icon className="size-5.5" strokeWidth={2} />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-muted transition-colors group-hover:text-rose">
+                        {c.label}
+                      </span>
+                      <span className="block truncate font-medium text-ink transition-colors group-hover:text-white">
+                        {c.value}
+                      </span>
+                    </span>
+                    {c.href ? (
+                      <ArrowUpRight
+                        size={18}
+                        className="shrink-0 text-burgundy transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white"
+                      />
+                    ) : done ? (
+                      <Check size={18} className="shrink-0 text-burgundy transition-colors group-hover:text-white" />
+                    ) : (
+                      <Copy size={18} className="shrink-0 text-burgundy transition-colors group-hover:text-white" />
+                    )}
+                  </>
+                );
+
                 return (
                   <li
                     key={c.id}
                     style={{ transitionDelay: seen ? `${300 + i * 110}ms` : "0ms" }}
-                    className={`flex items-stretch gap-2 transition-all duration-700 ease-out motion-reduce:transition-none ${
+                    className={`flex items-stretch transition-all duration-700 ease-out motion-reduce:transition-none ${
                       seen ? "translate-x-0 opacity-100" : "-translate-x-10 opacity-0"
                     }`}
                   >
-                    <a
-                      href={c.href}
-                      {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      aria-label={`${c.label}: ${c.value}${c.external ? " (buka di tab baru)" : ""}`}
-                      className="group flex min-w-0 flex-1 items-center gap-4 rounded-2xl border border-line bg-white p-3.5 pr-4 transition duration-300 hover:-translate-y-0.5 hover:border-burgundy hover:bg-burgundy hover:shadow-[0_20px_32px_-22px_rgba(109,26,47,.7)]"
-                    >
-                      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-burgundy text-white transition duration-300 group-hover:bg-white group-hover:text-burgundy">
-                        <Icon className="size-5.5" strokeWidth={2} />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-muted transition-colors group-hover:text-rose">
-                          {c.label}
-                        </span>
-                        <span className="block truncate font-medium text-ink transition-colors group-hover:text-white">
-                          {c.value}
-                        </span>
-                      </span>
-                      <ArrowUpRight
-                        size={18}
-                        className="shrink-0 text-burgundy transition duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
-                      />
-                    </a>
-
-                    {c.copy && (
+                    {c.href ? (
+                      <a
+                        href={c.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${c.label}: ${c.value} (buka di tab baru)`}
+                        className={rowClass}
+                      >
+                        {inner}
+                      </a>
+                    ) : (
                       <button
                         type="button"
                         onClick={() => copy(c.id, c.copy)}
-                        aria-label={done ? `${c.label} sudah disalin` : `Salin ${c.label}`}
-                        className={`grid w-12 shrink-0 place-items-center rounded-2xl border transition duration-200 ${
-                          done
-                            ? "border-burgundy bg-burgundy text-white"
-                            : "border-line bg-white text-burgundy hover:border-burgundy hover:bg-blush"
-                        }`}
+                        aria-label={done ? `${c.label} sudah disalin` : `Salin ${c.label}: ${c.value}`}
+                        className={rowClass}
                       >
-                        {done ? <Check size={18} /> : <Copy size={18} />}
+                        {inner}
                       </button>
                     )}
                   </li>
