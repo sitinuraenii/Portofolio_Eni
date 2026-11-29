@@ -364,22 +364,19 @@ const Experience = () => {
                   type="button"
                   onClick={() => setView(c.id)}
                   style={reveal(2 + i).style}
-                  className={`${reveal(2 + i).className} group relative flex min-h-56 flex-col justify-between overflow-hidden rounded-2xl border border-line bg-white p-5 text-left transition duration-300 hover:-translate-y-1 hover:border-burgundy hover:bg-burgundy hover:shadow-[0_20px_35px_-20px_rgba(109,26,47,.5)] sm:p-7`}
+                  className={`${reveal(2 + i).className} group relative flex min-h-45 flex-col justify-between overflow-hidden rounded-2xl border border-line bg-white p-3 text-left transition duration-300 hover:-translate-y-1 hover:border-burgundy hover:bg-burgundy hover:shadow-[0_20px_35px_-20px_rgba(109,26,47,.5)] sm:p-5`}
                 >
                   <div className="flex items-start justify-between">
                     <span className="grid size-12 place-items-center rounded-full border-[1.5px] border-burgundy text-burgundy transition duration-300 group-hover:rotate-45 group-hover:border-white group-hover:bg-white">
-                      <ArrowUpRight size={20} />
+                      <ArrowUpRight size={15} />
                     </span>
                   </div>
                   <div>
-                    <h4 className="font-display text-3xl font-semibold text-burgundy transition-colors duration-300 group-hover:text-white">
+                    <h4 className="font-display text-2xl font-semibold text-burgundy transition-colors duration-300 group-hover:text-white">
                       {c.label}
                     </h4>
                     <p className="mt-3 max-w-[34ch] text-muted transition-colors duration-300 group-hover:text-white/80">
                       {c.desc}
-                    </p>
-                    <p className="mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-burgundy transition-colors duration-300 group-hover:text-rose">
-                      {c.items.length} pengalaman
                     </p>
                   </div>
                 </button>

@@ -123,6 +123,12 @@ const Home = () => {
 
       <div className="relative z-10 mx-auto grid w-full max-w-300 flex-1 items-center gap-10 px-7 pb-12 pt-6 lg:grid-cols-[1.05fr_.95fr]">
         <div>
+          <p
+            className={`${rise} mb-2 text-lg font-medium text-muted sm:text-xl`}
+            style={stagger(1)}
+          >
+            Hallo, Saya
+          </p>
           <h1
             className={`${rise} mb-2.5 font-display text-[clamp(1rem,3vw,2rem)] font-semibold leading-[1.05] tracking-tight text-burgundy`}
             style={stagger(2)}
@@ -148,7 +154,7 @@ const Home = () => {
               <ArrowDown size={18} className="transition-transform group-hover:translate-x-1" />
             </a>
             <a
-              href="https://drive.google.com/file/d/ID_FILE_CV/view?usp=sharing"
+              href="https://drive.google.com/file/d/1hdzQmBrvlzmi5oso9R0VEhPVZ3r_VgI5/view?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center rounded-xl border-[1.5px] border-burgundy px-6 py-3.5 text-[.96rem] font-semibold text-burgundy transition hover:-translate-y-0.5 hover:bg-blush"

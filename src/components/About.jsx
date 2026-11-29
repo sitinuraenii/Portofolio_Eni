@@ -89,8 +89,7 @@ const About = () => {
               <strong className="font-semibold text-burgundy">
                 Fresh Graduate Pendidikan Ilmu Komputer
               </strong>{" "}
-              dari Universitas Pendidikan Indonesia dengan IPK 3,80. Berpengalaman mengajar (32 siswa
-              dan 29 siswa) dan merancang modul ajar, materi ajar dan instrumen evaluasi. Selain itu,
+              dari Universitas Pendidikan Indonesia dengan IPK 3,80. Berpengalaman mengajar (32 siswa) merancang modul ajar, materi ajar dan instrumen evaluasi. Selain itu,
               berpengalaman merancang website Learning Management System (media pembelajaran).
               Terbiasa mengoordinasikan program dan peserta melalui kepanitiaan, serta didukung
               kemampuan teknologi untuk mengembangkan konten pembelajaran digital. Siap berkontribusi

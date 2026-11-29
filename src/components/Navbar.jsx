@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
@@ -9,14 +9,59 @@ const navLinks = [
   { name: "Achieve", href: "#achieve" },
 ];
 
-const linkClass =
-  "border-b border-line py-3.5 text-[.94rem] font-medium text-muted transition-colors hover:text-burgundy md:border-b-2 md:border-transparent md:py-1.5 md:hover:border-burgundy";
+const sectionIds = [...navLinks.map((l) => l.href.slice(1)), "contact"];
 
 const buttonClass =
   "items-center justify-center rounded-[10px] bg-burgundy px-5 py-2.75 text-[.93rem] font-semibold text-white transition hover:-translate-y-0.5 hover:bg-burgundy-deep";
 
+const linkClass = (on) =>
+  `border-b py-3.5 text-[.94rem] font-medium transition-colors duration-200 md:border-b-2 md:py-1.5 ${
+    on
+      ? "border-burgundy font-semibold text-burgundy"
+      : "border-line text-muted hover:text-burgundy md:border-transparent md:hover:border-burgundy/40"
+  }`;
+
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [active, setActive] = useState("home");
+
+  useEffect(() => {
+    const update = () => {
+      const els = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+      if (!els.length) return;
+
+      // section aktif = yang terakhir melewati garis 40% tinggi layar
+      const line = window.innerHeight * 0.4;
+      let current = els[0].id;
+      els.forEach((el) => {
+        if (el.getBoundingClientRect().top <= line) current = el.id;
+      });
+
+      // mentok di dasar halaman: section terakhir aktif
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom) current = els[els.length - 1].id;
+
+      setActive(current);
+      // alamat ikut berubah: /#experience, /#projects, dst.
+      if (window.location.hash !== `#${current}`) {
+        history.replaceState(null, "", `#${current}`);
+      }
+    };
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  const goTo = (id) => {
+    setActive(id); // menu langsung menyala saat diklik
+    setIsOpen(false);
+  };
 
   return (
     <nav
@@ -24,7 +69,11 @@ const Navbar = () => {
       aria-label="Navigasi utama"
     >
       <div className="relative mx-auto flex h-18 max-w-300 items-center justify-between gap-6 px-7">
-        <a href="#home" className="flex items-center gap-2.5 font-display text-xl font-semibold text-burgundy">
+        <a
+          href="#home"
+          onClick={() => goTo("home")}
+          className="flex items-center gap-2.5 font-display text-xl font-semibold text-burgundy"
+        >
           <img
             src="/Profil_Eni.jpg"
             alt="Siti Nuraeni"
@@ -40,21 +89,31 @@ const Navbar = () => {
               : "pointer-events-none -translate-y-3 opacity-0 md:pointer-events-auto md:translate-y-0 md:opacity-100"
           }`}
         >
-          {navLinks.map((link) => (
-            <a key={link.name} href={link.href} className={linkClass} onClick={() => setIsOpen(false)}>
-              {link.name}
-            </a>
-          ))}
+          {navLinks.map((link) => {
+            const id = link.href.slice(1);
+            const on = active === id;
+            return (
+              <a
+                key={link.name}
+                href={link.href}
+                aria-current={on ? "true" : undefined}
+                className={linkClass(on)}
+                onClick={() => goTo(id)}
+              >
+                {link.name}
+              </a>
+            );
+          })}
           <a
             href="#contact"
             className={`${buttonClass} mt-4 inline-flex md:hidden`}
-            onClick={() => setIsOpen(false)}
+            onClick={() => goTo("contact")}
           >
             Let&rsquo;s Talk
           </a>
         </div>
 
-        <a href="#contact" className={`${buttonClass} hidden md:inline-flex`}>
+        <a href="#contact" className={`${buttonClass} hidden md:inline-flex`} onClick={() => goTo("contact")}>
           Let&rsquo;s Talk
         </a>
 
