@@ -76,7 +76,7 @@ const groups = [
       {
         name: "Pendaftaran Pasien (Puskesmas-CRUD)",
         role: "Fullstack Developer",
-        skills: ["ReactJS", "Golang", "Postman"],
+        skills: ["ReactJS", "Golang", "Postman", "MySQL"],
         desc: "Pendaftaran pasien berbasis web dengan fitur CRUD",
         image: "CRUD Puskesmas.jpg",
         link: "https://github.com/sitinuraenii/WebPuskesmas_CRUD",

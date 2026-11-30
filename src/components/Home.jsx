@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowDown} from "lucide-react";
 
 const roles = [
+  "Digital Learning Developer",
   "Learning & Development",
   "Web Development",
   "Educational Technology",
@@ -133,7 +134,7 @@ const Home = () => {
             className={`${rise} mb-2.5 font-display text-[clamp(1rem,3vw,2rem)] font-semibold leading-[1.05] tracking-tight text-burgundy`}
             style={stagger(2)}
           >
-            Siti Nuraeni S.Pd
+            Siti Nuraeni S.Pd.
           </h1>
 
           <p

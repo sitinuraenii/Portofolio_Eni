@@ -11,7 +11,6 @@ const prefersReduced = () =>
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* memunculkan elemen saat masuk layar */
 function useInView() {
   const ref = useRef(null);
   const [seen, setSeen] = useState(prefersReduced());
@@ -44,14 +43,14 @@ const About = () => {
 
   return (
     <section id="about" ref={ref} className="relative overflow-hidden bg-white py-24">
-      {/* hiasan lingkaran lembut */}
+
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-32 top-10 size-96 rounded-full bg-blush"
       />
 
       <div className="relative mx-auto max-w-300 px-7">
-        {/* judul section */}
+
         <div {...reveal(0)} className={`${reveal(0).className} mb-9 flex items-center gap-4`}>
           <span className="h-0.5 w-10 bg-burgundy" />
           <h2 className="font-display text-lg font-semibold uppercase tracking-[0.2em] text-burgundy">
@@ -89,12 +88,7 @@ const About = () => {
               <strong className="font-semibold text-burgundy">
                 Fresh Graduate Pendidikan Ilmu Komputer
               </strong>{" "}
-              dari Universitas Pendidikan Indonesia dengan IPK 3,80. Berpengalaman mengajar (32 siswa) merancang modul ajar, materi ajar dan instrumen evaluasi. Selain itu,
-              berpengalaman merancang website Learning Management System (media pembelajaran).
-              Terbiasa mengoordinasikan program dan peserta melalui kepanitiaan, serta didukung
-              kemampuan teknologi untuk mengembangkan konten pembelajaran digital. Siap berkontribusi
-              dalam analisis kebutuhan belajar, penyusunan materi, dan pelaksanaan pelatihan.
-            </p>
+              dari Universitas Pendidikan Indonesia dengan IPK 3,80. Memiliki kompetensi yang kuat dalam bidang IT khususnya Educational Technology dan Web Development. Berpengalaman mengajar, menganalisis kebutuhan belajar serta merancang modul ajar, materi ajar dan instrumen evaluasi. Selain itu, berpengalaman mengembangkan website Learning Management System (LMS) berbasis web sebagai media pembelajaran digital. Terbiasa mengelola administrasi, koordinasi peserta, dan dokumentasi melalui kegiatan kepanitiaan dan organisasi.
 
             <div
               {...reveal(4)}
