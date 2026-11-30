@@ -155,7 +155,7 @@ const Home = () => {
               <ArrowDown size={18} className="transition-transform group-hover:translate-x-1" />
             </a>
             <a
-              href="https://drive.google.com/file/d/1hdzQmBrvlzmi5oso9R0VEhPVZ3r_VgI5/view?usp=sharing"
+              href="https://drive.google.com/file/d/1zDzoM-JcMXQRdajK-Xr8ERasqz-aBbIx/view?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center rounded-xl border-[1.5px] border-burgundy px-6 py-3.5 text-[.96rem] font-semibold text-burgundy transition hover:-translate-y-0.5 hover:bg-blush"
