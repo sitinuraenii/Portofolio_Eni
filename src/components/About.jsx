@@ -11,6 +11,7 @@ const prefersReduced = () =>
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/* memunculkan elemen saat masuk layar */
 function useInView() {
   const ref = useRef(null);
   const [seen, setSeen] = useState(prefersReduced());
@@ -89,6 +90,7 @@ const About = () => {
                 Fresh Graduate Pendidikan Ilmu Komputer
               </strong>{" "}
               dari Universitas Pendidikan Indonesia dengan IPK 3,80. Memiliki kompetensi yang kuat dalam bidang IT khususnya Educational Technology dan Web Development. Berpengalaman mengajar, menganalisis kebutuhan belajar serta merancang modul ajar, materi ajar dan instrumen evaluasi. Selain itu, berpengalaman mengembangkan website Learning Management System (LMS) berbasis web sebagai media pembelajaran digital. Terbiasa mengelola administrasi, koordinasi peserta, dan dokumentasi melalui kegiatan kepanitiaan dan organisasi.
+            </p>
 
             <div
               {...reveal(4)}

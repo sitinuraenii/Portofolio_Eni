@@ -156,7 +156,7 @@ const Contact = () => {
       <div className="relative mx-auto max-w-300 px-7">
         <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
           <div>
-            <div style={reveal(0).style} className={`${reveal(0).className} mb-6 flex items-center gap-4`}>
+            <div style={reveal(0).style} className={`${reveal(0).className} mb-6 flex items-center gap-3`}>
               <span className="h-0.5 w-10 bg-burgundy" />
               <h2 className="font-display text-lg font-semibold uppercase tracking-[0.2em] text-burgundy">
                 Contact
