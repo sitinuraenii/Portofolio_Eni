@@ -57,7 +57,7 @@ const groups = [
         ],
         links: [
           { label: "Open Github", href: "https://github.com/sitinuraenii/primm_learning" },
-          { label: "Buka Panduan", href: "https://drive.google.com/file/d/ISI-ID-PANDUAN/view?usp=sharing" },
+          { label: "Panduan", href: "https://drive.google.com/file/d/11GSlToqTIc5bmEfoH8f9_d2eSPOthSEP/view?usp=sharing" },
         ],
       },
       {
